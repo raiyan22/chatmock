@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Custom Scrollbar for Sidebar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #e5e7eb;
+    border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #d1d5db;
+}
+
+/* Hide Scrollbar for Preview Area (User Request) */
+.hide-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+.hide-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+}
+
+/* Accordion Animation */
+.accordion-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.2s ease-out, padding 0.2s ease;
+    overflow: hidden;
+    padding-bottom: 0;
+}
+.accordion-item.active .accordion-content {
+    grid-template-rows: 1fr;
+    display: block;
+    padding-bottom: 1.5rem;
+}
+.accordion-item.active .chevron {
+    transform: rotate(180deg);
+}
+
+/* THEME VARIABLES */
+:root {
+    --chat-bg: #ffffff;
+    --chat-header-bg: #f9fafb;
+    --chat-header-text: #000000;
+    --chat-header-sub: #6b7280;
+    --chat-border: #e5e7eb;
+    
+    --msg-sent-bg: #007AFF;
+    --msg-sent-text: #ffffff;
+    --msg-rcvd-bg: #E5E5EA;
+    --msg-rcvd-text: #000000;
+    
+    --footer-bg: #ffffff;
+    --footer-input-bg: #ffffff;
+    --footer-icon: #9ca3af;
+}
+
+.chat-interface {
+    background-color: var(--chat-bg);
+}
+
+.chat-header {
+    background-color: var(--chat-header-bg);
+    border-color: var(--chat-border);
+    color: var(--chat-header-text);
+}
+
+.header-text { color: var(--chat-header-text); }
+.header-subtext { color: var(--chat-header-sub); }
+.header-action { color: var(--chat-header-action, #3b82f6); }
+
+.chat-footer {
+    background-color: var(--footer-bg);
+    border-color: var(--chat-border);
+}
+
+.footer-input {
+    background-color: var(--footer-input-bg);
+    border-color: var(--chat-border);
+}
+
+/* Chat Body - Background Image Support */
+.chat-body {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0; 
+}
+
+/* Message Bubbles */
+.msg-bubble {
+    max-width: 80%;
+    position: relative;
+    padding: 6px 12px;
+    font-size: 14px;
+    line-height: 1.4;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    z-index: 10;
+}
+
+.msg-sent {
+    background: var(--msg-sent-bg);
+    color: var(--msg-sent-text);
+    align-self: flex-end;
+    border-radius: 18px 18px 0 18px;
+    background-image: var(--msg-sent-gradient, none);
+}
+
+.msg-rcvd {
+    background: var(--msg-rcvd-bg);
+    color: var(--msg-rcvd-text);
+    align-self: flex-start;
+    border-radius: 18px 18px 18px 0;
+}
+
+.msg-time {
+    font-size: 10px;
+    margin-top: 2px;
+    opacity: 0.7;
+    text-align: right;
+    display: block;
+}
+
+/* Mobile height fix */
+@media (max-width: 1024px) {
+    body {
+        position: fixed; 
+        width: 100%;
+        height: 100%;
+    }
+}
+
+/* Themes Config (Same as before) */
+[data-theme="imessage"] { --chat-bg: #ffffff; --chat-header-bg: #f5f5f540; --msg-sent-bg: #007AFF; --msg-rcvd-bg: #E5E5EA; }
+[data-theme="imessage"][data-mode="dark"] { --chat-bg: #000; --chat-header-bg: #1c1c1e; --chat-header-text: #fff; --chat-border: #2c2c2e; --msg-sent-bg: #0A84FF; --msg-rcvd-bg: #26262a; --msg-rcvd-text: #fff; --footer-bg: #000; --footer-input-bg: #1c1c1e; }
+[data-theme="instagram"] { --chat-header-bg: #fff; --msg-sent-bg: #3797F0; --msg-rcvd-bg: #EFEFEF; --chat-header-action: #000; }
+[data-theme="instagram"][data-mode="dark"] { --chat-bg: #000; --chat-header-bg: #000; --chat-header-text: #fff; --chat-border: #262626; --msg-sent-bg: #3797F0; --msg-rcvd-bg: #262626; --msg-rcvd-text: #fff; --footer-bg: #000; --footer-input-bg: #262626; --chat-header-action: #fff; }
+[data-theme="tinder"] { --msg-sent-bg: #FD297B; --msg-sent-gradient: linear-gradient(to right, #FD297B, #FF5864); --msg-rcvd-bg: #E8E8E8; --chat-header-action: #FE3C72; }
+[data-theme="telegram"] { --chat-bg: #e2eaf1; --chat-header-bg: #517DA2; --chat-header-text: #fff; --chat-header-sub: #dbeafe; --chat-header-action: #fff; --msg-sent-bg: #EEFFDE; --msg-sent-text: #000; --msg-rcvd-bg: #FFFFFF; }
+[data-theme="snapchat"] { --msg-sent-bg: #0FADFF; --msg-rcvd-bg: #E8E8E8; --chat-header-action: #0FADFF; }
+[data-theme="twitter"] { --msg-sent-bg: #1D9BF0; --msg-rcvd-bg: #EFF3F4; --chat-header-action: #1D9BF0; }
+[data-theme="twitter"][data-mode="dark"] { --chat-bg: #000; --chat-header-bg: #000; --chat-header-text: #fff; --chat-border: #2f3336; --msg-sent-bg: #1D9BF0; --msg-rcvd-bg: #2f3336; --msg-rcvd-text: #fff; --footer-bg: #000; --footer-input-bg: #202327; }
+
+
+/* Image Message Styling */
+.msg-image {
+    max-width: 200px; /* Limit image width in chat */
+    border-radius: 12px;
+    display: block;
+    margin: 2px 0;
+}
+
+/* Ensure images inside bubbles don't have extra padding if we want them flush, 
+   or keep padding for a frame effect. Let's keep a small frame. */
+.msg-bubble img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+}

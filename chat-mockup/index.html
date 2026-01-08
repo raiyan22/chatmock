@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatMock - Mockup Generator</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- html2canvas for Export -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { brand: '#3b82f6' },
+                    maxWidth: { 'phone': '374px' }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-white text-gray-900 overflow-hidden h-[100dvh] w-screen flex flex-col lg:block">
+
+    <div class="flex-1 relative w-full h-full lg:grid lg:grid-cols-6 overflow-hidden">
+
+        <!-- LEFT SIDEBAR (EDITOR) -->
+        <aside id="mobile-editor-view"
+            class="w-full h-full lg:col-span-2 bg-white overflow-y-auto border-r border-gray-200 flex flex-col z-20 shadow-lg lg:shadow-none lg:flex">
+
+            <div class="px-6 pt-6 pb-4 border-b border-gray-100 flex justify-between items-center">
+                <h1 class="text-xl font-bold tracking-tight text-gray-900 flex items-center gap-2">
+                    <i data-lucide="message-square-dashed" class="text-blue-600"></i>
+                    ChatMock
+                </h1>
+                <span class="lg:hidden text-xs font-medium text-gray-400 bg-gray-50 px-2 py-1 rounded">Editor
+                    Mode</span>
+            </div>
+
+            <div class="flex-1 overflow-y-auto custom-scrollbar pb-20 lg:pb-0">
+
+                <!-- Section 1: App -->
+                <div class="border-b border-gray-100 accordion-item" data-id="app">
+                    <button
+                        class="w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors accordion-header">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="tablet-smartphone" class="size-4 text-gray-500"></i>
+                            <span class="font-medium text-sm">App</span>
+                            <span id="platform-badge"
+                                class="ml-2 px-2 py-0.5 text-[10px] uppercase font-bold text-white rounded bg-blue-500 hidden lg:inline-block">iMessage</span>
+                        </div>
+                        <i data-lucide="chevron-down"
+                            class="size-4 text-gray-400 transition-transform duration-200 chevron"></i>
+                    </button>
+                    <div class="accordion-content hidden px-6 pb-6">
+                        <div class="flex flex-wrap gap-2" id="platform-selector"></div>
+                    </div>
+                </div>
+
+                <!-- Section 2: People -->
+                <div class="border-b border-gray-100 accordion-item" data-id="people">
+                    <button
+                        class="w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors accordion-header">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="users" class="size-4 text-gray-500"></i>
+                            <span class="font-medium text-sm">People</span>
+                        </div>
+                        <i data-lucide="chevron-down"
+                            class="size-4 text-gray-400 transition-transform duration-200 chevron"></i>
+                    </button>
+                    <div class="accordion-content hidden px-6 pb-6 space-y-3">
+                        <div>
+                            <label class="text-xs font-medium text-gray-500 mb-1 block">Name</label>
+                            <input type="text" id="contact-name" value="Sarah"
+                                class="w-full text-sm p-2 border border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="text-xs font-medium text-gray-500 mb-1 block">Subtitle / Last Seen</label>
+                            <input type="text" id="contact-status" value="last seen 2 hours ago"
+                                class="w-full text-sm p-2 border border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="text-xs font-medium text-gray-500 mb-1 block">Avatar Image</label>
+                            <div class="flex items-center gap-3">
+                                <div class="relative group cursor-pointer">
+                                    <img id="avatar-preview" src="https://i.pravatar.cc/150?u=a042581f4e29026704d"
+                                        class="size-10 rounded-full object-cover border border-gray-200">
+                                    <div onclick="document.getElementById('avatar-upload').click()"
+                                        class="absolute inset-0 bg-black/30 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <i data-lucide="upload" class="size-4 text-white"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-1">
+                                    <input type="file" id="avatar-upload" accept="image/*" class="hidden">
+                                    <input type="text" id="contact-avatar-url" placeholder="or paste image URL"
+                                        class="w-full text-xs p-2 border border-gray-200 rounded-lg focus:outline-none focus:border-blue-500">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Import Data (New) -->
+                <div class="border-b border-gray-100 accordion-item" data-id="import">
+                    <button
+                        class="w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors accordion-header">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="file-json" class="size-4 text-gray-500"></i>
+                            <span class="font-medium text-sm">Import Data</span>
+                        </div>
+                        <i data-lucide="chevron-down"
+                            class="size-4 text-gray-400 transition-transform duration-200 chevron"></i>
+                    </button>
+                    <div class="accordion-content hidden px-6 pb-6 space-y-3">
+                        <div class="text-[10px] text-gray-500 bg-gray-50 p-2 rounded">
+                            Paste JSONL (Line-separated JSON):<br>
+                            <code>{"sender": "me", "text": "Hi", "time": "10:00"}<br>
+                            {"sender": "them", "text": "Hello", "time": "10:01"}</code>
+                        </div>
+                        <textarea id="jsonl-input" rows="4"
+                            class="w-full text-xs p-2 border border-gray-200 rounded bg-gray-50 font-mono resize-none focus:outline-none focus:border-blue-500"
+                            placeholder="Paste JSONL content here..."></textarea>
+
+                        <div class="flex items-center gap-2">
+                            <div class="relative flex-1">
+                                <input type="file" id="jsonl-file" accept=".jsonl,.json,.txt" class="hidden">
+                                <button onclick="document.getElementById('jsonl-file').click()"
+                                    class="w-full border border-gray-200 text-xs py-2 rounded hover:bg-gray-50 flex items-center justify-center gap-2">
+                                    <i data-lucide="upload" class="size-3"></i> Upload File
+                                </button>
+                            </div>
+                            <button id="btn-process-import"
+                                class="flex-1 bg-blue-600 text-white text-xs font-bold py-2 rounded hover:bg-blue-700 transition-colors">
+                                Apply Import
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Messages -->
+                <div class="border-b border-gray-100 accordion-item active" data-id="messages">
+                    <button
+                        class="w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors accordion-header">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="message-square" class="size-4 text-gray-500"></i>
+                            <span class="font-medium text-sm">Messages</span>
+                            <span id="msg-count-badge"
+                                class="ml-2 px-2 py-0.5 text-[10px] font-bold text-gray-600 bg-gray-100 rounded">0</span>
+                        </div>
+                        <i data-lucide="chevron-down"
+                            class="size-4 text-gray-400 transition-transform duration-200 chevron"></i>
+                    </button>
+                    <div class="accordion-content px-6 pb-6">
+                        <div id="message-editor-list" class="space-y-2 mb-4 max-h-[200px] overflow-y-auto pr-1"></div>
+                        <!-- Updated Add Message Form -->
+                        <div class="bg-gray-50 rounded-lg p-3 border border-gray-100 space-y-3">
+                            <div class="flex gap-2">
+                                <select id="new-msg-sender"
+                                    class="w-1/2 text-xs p-2 rounded border border-gray-200 bg-white">
+                                    <option value="them">Them</option>
+                                    <option value="me">You</option>
+                                </select>
+                                <input type="text" id="new-msg-time" value="Now"
+                                    class="w-1/2 text-xs p-2 rounded border border-gray-200">
+                            </div>
+
+                            <!-- Text Input -->
+                            <textarea id="new-msg-text" rows="2" placeholder="Type a message..."
+                                class="w-full text-xs p-2 rounded border border-gray-200 bg-white resize-none focus:outline-none focus:border-blue-400"></textarea>
+
+                            <!-- Image Upload Staging Area -->
+                            <div id="staging-area" class="hidden">
+                                <div class="relative w-fit">
+                                    <img id="staging-img" src="" class="h-16 w-auto rounded border border-gray-300">
+                                    <button id="clear-staging"
+                                        class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-0.5 hover:bg-red-600">
+                                        <i data-lucide="x" class="size-3"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-2">
+                                <!-- Image Attach Button -->
+                                <input type="file" id="msg-image-input" accept="image/*" class="hidden">
+                                <button onclick="document.getElementById('msg-image-input').click()"
+                                    class="bg-white border border-gray-200 text-gray-500 hover:text-blue-500 px-3 rounded transition-colors"
+                                    title="Attach Image">
+                                    <i data-lucide="image" class="size-4"></i>
+                                </button>
+
+                                <!-- Add Button -->
+                                <button id="add-msg-btn"
+                                    class="flex-1 bg-gray-900 hover:bg-black text-white text-xs font-medium py-2 rounded-md transition-colors shadow-sm">
+                                    Add Message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 5: Settings -->
+                    <div class="border-b border-gray-100 accordion-item" data-id="settings">
+                        <button
+                            class="w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors accordion-header">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="settings-2" class="size-4 text-gray-500"></i>
+                                <span class="font-medium text-sm">Settings</span>
+                            </div>
+                            <i data-lucide="chevron-down"
+                                class="size-4 text-gray-400 transition-transform duration-200 chevron"></i>
+                        </button>
+                        <div class="accordion-content hidden px-6 pb-6 space-y-4">
+                            <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                                <label class="text-xs font-bold text-gray-700 mb-2 block flex items-center gap-2">
+                                    <i data-lucide="image" class="size-3"></i> Chat Background
+                                </label>
+                                <div class="flex gap-2">
+                                    <input type="file" id="bg-upload" accept="image/*" class="hidden">
+                                    <button onclick="document.getElementById('bg-upload').click()"
+                                        class="flex-1 bg-white border border-gray-200 text-xs py-2 px-3 rounded hover:bg-gray-100 transition-colors flex items-center justify-center gap-2">
+                                        <i data-lucide="upload-cloud" class="size-3"></i> Upload
+                                    </button>
+                                    <button id="bg-remove"
+                                        class="px-3 bg-white border border-gray-200 rounded hover:text-red-500 transition-colors"
+                                        title="Remove Background">
+                                        <i data-lucide="x" class="size-3"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="space-y-3 pt-1">
+                                <label class="flex items-center justify-between cursor-pointer">
+                                    <span class="text-sm text-gray-600">Show Timestamps</span>
+                                    <input type="checkbox" id="toggle-timestamps" checked class="accent-black">
+                                </label>
+                                <label class="flex items-center justify-between cursor-pointer">
+                                    <span class="text-sm text-gray-600">Dark Mode</span>
+                                    <input type="checkbox" id="toggle-darkmode" class="accent-black">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </aside>
+
+        <!-- RIGHT PREVIEW AREA -->
+        <main id="mobile-preview-view"
+            class="hidden lg:flex w-full h-full lg:col-span-4 bg-[#f5f5f5] flex-col relative overflow-hidden">
+
+            <!-- FIXED PREVIEW HEADER (Desktop & Mobile) -->
+            <div class="w-full bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between z-30">
+                <h2 class="font-bold text-gray-800 hidden lg:block">Preview</h2>
+                <h2 class="font-bold text-gray-800 lg:hidden">Preview Mode</h2>
+
+                <!-- Fixed Download Button -->
+                <button id="download-btn"
+                    class="flex items-center gap-2 bg-gray-900 hover:bg-black text-white text-xs font-bold px-4 py-2 rounded-full transition-colors">
+                    <i data-lucide="download" class="size-4"></i>
+                    <span>Download Image</span>
+                </button>
+            </div>
+
+            <!-- Center Container -->
+            <div
+                class="flex-1 overflow-y-auto p-4 lg:p-6 flex flex-col items-center justify-center min-h-0 pb-24 lg:pb-6">
+
+                <!-- Phone Mockup Container -->
+                <div id="capture-area"
+                    class="w-full max-w-phone h-full max-h-[800px] bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col relative mx-auto">
+
+                    <!-- DYNAMIC CHAT INTERFACE -->
+                    <div class="chat-interface flex flex-col h-full w-full">
+                        <!-- Chat Header -->
+                        <div class="chat-header flex items-center justify-between px-4 py-3 border-b z-10">
+                            <div class="flex items-center gap-3">
+                                <button class="p-1 -ml-1"><i data-lucide="chevron-left"
+                                        class="size-6 header-icon"></i></button>
+                                <div class="flex items-center gap-2">
+                                    <div class="relative">
+                                        <img id="header-avatar" src="" class="size-8 rounded-full object-cover">
+                                        <div
+                                            class="absolute bottom-0 right-0 size-2.5 bg-green-500 border-2 border-white rounded-full">
+                                        </div>
+                                    </div>
+                                    <div class="leading-tight">
+                                        <h3 id="header-name" class="text-sm font-semibold header-text">Sarah</h3>
+                                        <p id="header-status" class="text-[10px] header-subtext">Online</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 text-blue-500 action-icons">
+                                <i data-lucide="video" class="size-5 header-action"></i>
+                                <i data-lucide="phone" class="size-5 header-action"></i>
+                            </div>
+                        </div>
+
+                        <!-- Chat Messages Area (Hide scrollbar class applied) -->
+                        <div class="chat-body flex-1 overflow-y-auto px-4 py-4 space-y-1 relative hide-scrollbar"
+                            id="chat-messages-container"></div>
+
+                        <!-- Chat Footer -->
+                        <div class="chat-footer px-4 py-2 border-t flex items-center gap-3">
+                            <button><i data-lucide="plus" class="size-6 footer-icon text-blue-500"></i></button>
+                            <div class="flex-1 relative">
+                                <div
+                                    class="h-8 w-full rounded-full border border-gray-200 px-3 py-1.5 text-sm footer-input text-gray-400">
+                                    Message...</div>
+                            </div>
+                            <button><i data-lucide="camera" class="size-6 footer-icon text-gray-400"></i></button>
+                            <button><i data-lucide="mic" class="size-6 footer-icon text-gray-400"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MOBILE NAVIGATION -->
+    <nav class="lg:hidden flex border-t border-gray-200 bg-white z-50 fixed bottom-0 w-full">
+        <button id="nav-editor" onclick="switchMobileView('editor')"
+            class="flex-1 py-3 flex flex-col items-center justify-center gap-1 text-blue-600 bg-blue-50/50">
+            <i data-lucide="edit-3" class="size-5"></i>
+            <span class="text-[10px] font-medium">Editor</span>
+        </button>
+        <button id="nav-preview" onclick="switchMobileView('preview')"
+            class="flex-1 py-3 flex flex-col items-center justify-center gap-1 text-gray-500">
+            <i data-lucide="eye" class="size-5"></i>
+            <span class="text-[10px] font-medium">Preview</span>
+        </button>
+    </nav>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
